@@ -1,0 +1,69 @@
+<main class="page-container">
+  <div class="header-section">
+    <div class="glow-orb"></div>
+    <h1 class="gradient-text">Astral Artifacts</h1>
+    <p class="subtitle">Persisted entities from the in-memory H2 dimension.</p>
+  </div>
+
+  <div class="content-grid">
+    <section class="form-section card">
+      <h2>Manifest New Artifact</h2>
+      <form (ngSubmit)="onSubmit()" #itemForm="ngForm" class="modern-form">
+        
+        <div class="form-group">
+          <label for="name">Artifact Name</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            [(ngModel)]="newItem.name" 
+            required 
+            placeholder="e.g. Spectral Blade"
+            class="cool-input"
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="description">Lore Description</label>
+          <textarea 
+            id="description" 
+            name="description" 
+            [(ngModel)]="newItem.description" 
+            required 
+            placeholder="Describe the artifact's properties..."
+            class="cool-input cool-textarea"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <button type="submit" [disabled]="!itemForm.form.valid" class="glow-button">
+          Materialize Entity
+        </button>
+      </form>
+      <div *ngIf="error" class="error-msg">{{error}}</div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Existing Artifacts</h2>
+        <span class="badge">{{items.length}} found</span>
+      </div>
+
+      <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+      </div>
+
+      <div *ngIf="!loading && items.length === 0" class="empty-state">
+        <p>The void is empty. Manifest an artifact to begin.</p>
+      </div>
+
+      <div class="artifacts-grid" *ngIf="!loading && items.length > 0">
+        <div class="artifact-card" *ngFor="let item of items">
+          <div class="card-id">#{{item.id}}</div>
+          <h3>{{item.name}}</h3>
+          <p>{{item.description}}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
